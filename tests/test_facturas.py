@@ -31,4 +31,5 @@ def test_formatear_factura_con_y_sin_iva():
     assert facturas.formatear_factura(f) == "1. A | S | $100,000 | pendiente"
     assert facturas.formatear_factura(f, incluir_iva=True) == "1. A | S | $100,000 | IVA: $19,000 | Total: $119,000 | pendiente"
 
-
+def test_calcular_iva():
+    assert round(facturas.calcular_iva(100000)) == 19000
