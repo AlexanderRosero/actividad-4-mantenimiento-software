@@ -3,15 +3,20 @@ facturas = [
     {"id": 2, "cliente": "Panadería La Espiga", "descripcion": "Servicio de contabilidad", "valor": 300000, "estado": "pagada"},
 ]
 
+def formatear_factura(f, incluir_iva=False):
+    """Devuelve el texto de una factura; opcionalmente con IVA y total."""
+    texto = f"{f['id']}. {f['cliente']} | {f['descripcion']} | ${f['valor']:,}"
+    if incluir_iva:
+        iva = f["valor"] * 0.19
+        texto += f" | IVA: ${iva:,.0f} | Total: ${f['valor'] + iva:,.0f}"
+    return texto + f" | {f['estado']}"
 
 def listar():
     if not facturas:
         print("No hay facturas registradas.")
         return
     for f in facturas:
-        iva = f["valor"] * 0.19
-        print(f"{f['id']}. {f['cliente']} | {f['descripcion']} | ${f['valor']:,} | IVA: ${iva:,.0f} | Total: ${f['valor'] + iva:,.0f} | {f['estado']}")
-
+                print(formatear_factura(f, incluir_iva=True))
 
 def crear(cliente, descripcion, valor):
     if valor <= 0:
@@ -37,7 +42,7 @@ def filtrar(estado):
         print(f"No hay facturas {estado}s.")
         return
     for f in resultado:
-        print(f"{f['id']}. {f['cliente']} | {f['descripcion']} | ${f['valor']:,} | {f['estado']}")
+                print(formatear_factura(f))
 
 
 def reporte():
