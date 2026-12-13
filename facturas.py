@@ -9,4 +9,39 @@ def listar():
         print("No hay facturas registradas.")
         return
     for f in facturas:
+        iva = f["valor"] * 0.19
+        print(f"{f['id']}. {f['cliente']} | {f['descripcion']} | ${f['valor']:,} | IVA: ${iva:,.0f} | Total: ${f['valor'] + iva:,.0f} | {f['estado']}")
+
+
+def crear(cliente, descripcion, valor):
+    if valor <= 0:
+        print("El valor debe ser mayor que cero.")
+        return
+    nuevo_id = max([f["id"] for f in facturas], default=0) + 1
+    facturas.append({"id": nuevo_id, "cliente": cliente, "descripcion": descripcion, "valor": valor, "estado": "pendiente"})
+    print(f"Factura {nuevo_id} creada.")
+
+
+def marcar_pagada(id_factura):
+    for f in facturas:
+        if f["id"] == id_factura:
+            f["estado"] = "pagada"
+            print(f"Factura {id_factura} marcada como pagada.")
+            return
+    print("No existe una factura con ese número.")
+
+
+def filtrar(estado):
+    resultado = [f for f in facturas if f["estado"] == estado]
+    if not resultado:
+        print(f"No hay facturas {estado}s.")
+        return
+    for f in resultado:
         print(f"{f['id']}. {f['cliente']} | {f['descripcion']} | ${f['valor']:,} | {f['estado']}")
+
+
+def reporte():
+    total = sum(f["valor"] for f in facturas)
+    pendiente = sum(f["valor"] for f in facturas if f["estado"] == "pendiente")
+    print(f"Total facturado: ${total:,}")
+    print(f"Total pendiente: ${pendiente:,}")
