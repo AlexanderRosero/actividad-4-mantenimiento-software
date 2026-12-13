@@ -1,6 +1,15 @@
 import facturas
 
 
+def leer_entero(mensaje, error):
+    """Lee un entero; si no es válido, muestra el error y devuelve None."""
+    try:
+        return int(input(mensaje))
+    except ValueError:
+        print(error)
+        return None
+
+
 def menu():
     while True:
         print("\n=== ContaNube (prototipo) ===")
@@ -16,17 +25,14 @@ def menu():
         elif opcion == "2":
             cliente = input("Cliente: ")
             descripcion = input("Descripción: ")
-            try:
-                valor = int(input("Valor: "))
-            except ValueError:
-                print("Valor no válido.")
+            valor = leer_entero("Valor: ", "Valor no válido.")
+            if valor is None:
                 continue
             facturas.crear(cliente, descripcion, valor)
         elif opcion == "3":
-            try:
-                facturas.marcar_pagada(int(input("Número de factura: ")))
-            except ValueError:
-                print("Número no válido.")
+            numero = leer_entero("Número de factura: ", "Número no válido.")
+            if numero is not None:
+                facturas.marcar_pagada(numero)
         elif opcion == "4":
             estado = input("Estado (pendiente/pagada): ").strip().lower()
             facturas.filtrar(estado)
