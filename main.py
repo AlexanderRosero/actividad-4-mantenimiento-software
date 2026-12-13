@@ -1,3 +1,5 @@
+"""Menú de consola del prototipo ContaNube."""
+
 import facturas
 
 
@@ -11,6 +13,7 @@ def leer_entero(mensaje, error):
 
 
 def menu():
+    """Muestra el menú principal y ejecuta la opción elegida."""
     while True:
         print("\n=== ContaNube (prototipo) ===")
         print("1. Listar facturas")
